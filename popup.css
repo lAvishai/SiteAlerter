@@ -1,0 +1,183 @@
+* { box-sizing: border-box; }
+html, body {
+  width: 480px;
+  height: 520px;
+  margin: 0;
+  padding: 0;
+  font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+  color: #111;
+}
+header {
+  padding: 12px 16px 0 16px;
+}
+h1 {
+  font-size: 16px;
+  margin: 0 0 8px;
+}
+main {
+  padding: 0 16px 12px 16px;
+  border-top: 1px solid #eee;
+}
+.row {
+  display: grid;
+  grid-template-columns: 60px 1fr;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+label 
+  { 
+    font-size: 12px; 
+    color: #555; 
+    font-weight: 600;
+  }
+input[type="text"] {
+  width: 100%;
+  flex-grow: 1;
+  padding: 8px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  outline: none;
+}
+input[type="text"]:focus { border-color: #888; }
+input[type="color"] {
+  width: 50px;
+  height: 32px;
+  padding: 0;
+  border: none; /* Remove border */
+  border-radius: 8px;
+  background-color: transparent ;
+}
+button {
+  border: 0;
+  background: #111;
+  color: #fff;
+  padding: 8px 10px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+button.secondary { background: #666; }
+button.ghost { background: transparent; color: #111; border: 1px solid #ddd; }
+button:disabled { opacity: 0.6; cursor: not-allowed; }
+
+#addForm {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 8px 0 12px;
+}
+#addForm .row {
+  flex: 1;
+}
+#addForm button {
+  flex-shrink: 0;
+}
+#addForm .row input[type="text"] {
+  display: block;
+  width: 100%;
+  padding: 8px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  outline: none;
+}
+
+#addForm input#keyword {
+  flex: 2;
+}
+#addForm input#name {
+  flex: 1;
+}
+
+#emptyState { font-size: 12px; color: #777; margin-top: 10px; }
+.hidden { display: none; }
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  border: 1px solid #eee;
+  border-radius: 8px;
+  overflow: hidden;
+}
+thead th {
+  text-align: left;
+  font-size: 12px;
+  color: #666;
+  background: #fafafa;
+  padding: 8px;
+  border-bottom: 1px solid #eee;
+}
+tbody td {
+  font-size: 13px;
+  padding: 8px;
+  border-bottom: 1px solid #f2f2f2;
+  vertical-align: middle;
+}
+.actions {
+  display: flex;
+  gap: 6px;
+  justify-content: flex-end;
+}
+footer {
+  display: flex;
+  gap: 8px;
+  padding: 12px 16px 16px;
+  border-top: 1px solid #eee;
+}
+.color-cell {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.color-swatch {
+  width: 14px;
+  height: 14px;
+  border-radius: 4px;
+  display: inline-block;
+  border: 1px solid rgba(0,0,0,0.08);
+}
+input.inline {
+  width: 100%;
+  padding: 6px 8px;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+}
+.position-selector {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin: 0 auto 16px;
+  text-align: center;
+  left: 50%;
+  top: 0;
+  text-align: center;
+  width: max-content;
+}
+.position-selector label {
+  display: block;
+  margin-bottom: 8px;
+}
+.position-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 4px;
+  width: 320px;
+  background: #f5f5f5;
+  padding: 4px;
+  border-radius: 8px;
+  margin: 0 auto;
+}
+.position-grid .cell {
+  aspect-ratio: 2;
+  background: #fff;
+  border-radius: 4px;
+  border: 1px solid #ddd;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+.position-grid .cell:hover {
+  background: #f0f0f0;
+}
+.position-grid .cell.active {
+  background: #111;
+  border-color: #111;
+}

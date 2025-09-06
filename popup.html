@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>URL Keyword Panel</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <header>
+    <h1>Keyword Rules</h1>
+  </header>
+
+  <main>
+    <div class="position-selector">
+      <label>Panel Position</label>
+      <div class="position-grid">
+        <div class="cell" data-vert="top" data-horz="left"></div>
+        <div class="cell" data-vert="top" data-horz="center"></div>
+        <div class="cell" data-vert="top" data-horz="right"></div>
+        <div class="cell" data-vert="bottom" data-horz="left"></div>
+        <div class="cell" data-vert="bottom" data-horz="center"></div>
+        <div class="cell" data-vert="bottom" data-horz="right"></div>
+      </div>
+    </div>
+    <hr />
+    <label>New Rule</label>
+    <form id="addForm" autocomplete="off">
+        <input id="name" type="text" placeholder="Name" required />
+        <input id="keyword" type="text" placeholder="Keywords" required />
+        <input id="color" type="color" value="#222222" />
+      <button id="addBtn" type="submit">Add</button>
+    </form>
+    <hr />
+    <label>Rules</label>
+    <div id="emptyState" class="muted">No rules yet — add one above 👆</div>
+
+    <table id="ruleTable" class="hidden">
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Keyword</th>
+          <th>Color</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody id="ruleBody"></tbody>
+    </table>
+  </main>
+
+  <footer>
+    <button id="exportBtn" title="Export rules as JSON">Export</button>
+    <input id="importFile" type="file" accept="application/json" class="hidden" />
+    <button id="importBtn" title="Import rules from JSON">Import</button>
+  </footer>
+
+  <script src="popup.js"></script>
+</body>
+</html>
